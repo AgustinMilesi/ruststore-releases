@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RustStore — Tienda Oficial de Apps en Rust</title>
+  <style>
+    :root {
+      --bg: #090d18;
+      --surface: #121829;
+      --surface2: #1a233a;
+      --border: #2a3759;
+      --text: #e8eefc;
+      --muted: #90a3ca;
+      --cyan: #22d3ee;
+      --green: #4ade80;
+      --violet: #a855f7;
+      --gold: #facc15;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #162242 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 26px;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 22px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .logo {
+      width: 48px; height: 48px; border-radius: 13px;
+      background: linear-gradient(135deg, #22d3ee, #8b5cf6);
+      display: grid; place-items: center; font-weight: 900; font-size: 20px; color: #090d18;
+    }
+    h1 { font-size: 26px; letter-spacing: -0.4px; }
+    .sub { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+    .hero {
+      background: linear-gradient(135deg, rgba(34,211,238,0.12), rgba(139,92,246,0.12));
+      border: 1px solid rgba(34,211,238,0.35);
+      border-radius: 16px; padding: 20px 22px; margin-bottom: 22px;
+      display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
+    }
+    .hero h2 { font-size: 18px; margin-bottom: 5px; }
+    .hero p { color: var(--muted); font-size: 13.5px; max-width: 680px; line-height: 1.45; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    input[type="search"] {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 10px 14px; border-radius: 10px; min-width: 260px; outline: none; font-size: 14px;
+    }
+    input[type="search"]:focus { border-color: var(--cyan); }
+    .cats { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; cursor: pointer;
+    }
+    .pill.active { background: var(--cyan); color: #090d18; font-weight: 700; border-color: var(--cyan); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; display: flex; flex-direction: column; gap: 12px;
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: #42568c; }
+    .card-top { display: flex; gap: 12px; align-items: center; }
+    .app-icon {
+      width: 50px; height: 50px; border-radius: 12px; flex-shrink: 0;
+      display: grid; place-items: center; font-weight: 800; font-size: 18px;
+      background: var(--surface2); overflow: hidden; border: 1px solid var(--border);
+    }
+    .app-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .title { font-size: 16.5px; font-weight: 700; }
+    .cat { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+    .desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
+    .meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--muted); background: var(--surface2);
+      padding: 8px 10px; border-radius: 8px;
+    }
+    .ver { color: var(--cyan); font-weight: 700; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      flex: 1; text-align: center; text-decoration: none; cursor: pointer;
+      padding: 9px 12px; border-radius: 9px; font-size: 13px; font-weight: 600;
+      border: 1px solid transparent; transition: filter .15s ease; display: inline-block;
+    }
+    .btn:hover { filter: brightness(1.1); }
+    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; }
+    .btn-green { background: linear-gradient(135deg, #22c55e, #10b981); color: #05130a; font-weight: 700; }
+    .btn-sec { background: var(--surface2); border-color: var(--border); color: var(--text); }
+    details.guide {
+      background: #0e1424; border: 1px solid var(--border); border-radius: 9px; padding: 8px 11px;
+      font-size: 12.5px; color: var(--muted);
+    }
+    details.guide summary {
+      cursor: pointer; color: var(--cyan); font-weight: 600; list-style: none;
+    }
+    details.guide pre {
+      white-space: pre-wrap; font-family: inherit; margin-top: 8px; line-height: 1.5; color: #cbd8f5;
+    }
+    .reqs { margin-top: 6px; padding-left: 16px; color: var(--gold); font-size: 12px; }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(74,222,128,0.12); border: 1px solid rgba(74,222,128,0.35);
+      color: var(--green); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+    footer {
+      margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 12.5px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">RS</div>
+        <div>
+          <h1>RustStore</h1>
+          <div class="sub">Tienda en vivo de apps nativas en Rust — Actualizaciones automáticas 24/7</div>
+        </div>
+      </div>
+      <div class="live-pill"><span class="dot"></span><span id="live-status">Sincronizando catálogo...</span></div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h2>¿Querés que todas las apps se actualicen solas?</h2>
+        <p>Descargá el launcher <strong>RustStore.exe</strong>: instala cada app con sus DLLs, te muestra la guía de configuración paso a paso y detecta automáticamente cada nueva versión apenas se publica.</p>
+      </div>
+      <div class="hero-actions" id="launcher-cta">
+        <a class="btn btn-sec" href="https://github.com/AgustinMilesi/ruststore-releases/blob/main/README.md" target="_blank">Leer Guía Completa (README)</a>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <input id="q" type="search" placeholder="Buscar app, categoría o .exe..." oninput="render()" />
+        <div class="cats" id="cats"></div>
+      </div>
+      <div class="sub" id="summary">Cargando...</div>
+    </div>
+
+    <main class="grid" id="grid"></main>
+
+    <footer>
+      <div>Aviso: Si Windows SmartScreen dice "Windows protegió su PC", clic en <strong>Más información → Ejecutar de todas formas</strong>.</div>
+      <div><a href="https://github.com/AgustinMilesi/ruststore-releases" target="_blank">Repositorio GitHub</a> · <a href="https://github.com/AgustinMilesi/ruststore-releases/blob/main/README.md" target="_blank">README completo</a></div>
+    </footer>
+  </div>
+
+  <script>
+    const RAW_CATALOG = "https://raw.githubusercontent.com/AgustinMilesi/ruststore-releases/main/catalog.json";
+    let catalog = { apps: [], revision: 0 };
+    let activeCat = "Todas";
+
+    function fmtBytes(b) {
+      if (!b) return '0 B';
+      const u = ['B', 'KB', 'MB', 'GB'];
+      let i = 0, v = b;
+      while (v >= 1024 && i < u.length - 1) { v /= 1024; i++; }
+      return v.toFixed(i >= 2 ? 2 : 1) + ' ' + u[i];
+    }
+
+    function esc(s) {
+      return (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    async function loadCatalog() {
+      try {
+        const res = await fetch('./catalog.json?t=' + Date.now()).catch(() => fetch(RAW_CATALOG + '?t=' + Date.now()));
+        if (!res || !res.ok) {
+          const r2 = await fetch(RAW_CATALOG + '?t=' + Date.now());
+          catalog = await r2.json();
+        } else {
+          catalog = await res.json();
+        }
+        document.getElementById('live-status').textContent = 'En vivo · Rev #' + catalog.revision;
+        renderLauncher();
+        renderCats();
+        render();
+      } catch (e) {
+        document.getElementById('live-status').textContent = 'Error cargando catálogo';
+      }
+    }
+
+    function renderLauncher() {
+      const cta = document.getElementById('launcher-cta');
+      const su = catalog.self_update;
+      let html = '';
+      if (su && su.download_url) {
+        html += `<a class="btn btn-green" href="${su.download_url}">⬇ Descargar RustStore.exe v${esc(su.version)} (${fmtBytes(su.size_bytes)})</a>`;
+      }
+      html += `<a class="btn btn-sec" href="https://github.com/AgustinMilesi/ruststore-releases/blob/main/README.md" target="_blank">Guía Completa (README)</a>`;
+      cta.innerHTML = html;
+    }
+
+    function renderCats() {
+      const cats = ['Todas'];
+      (catalog.apps || []).forEach(a => { if (!cats.includes(a.category)) cats.push(a.category); });
+      document.getElementById('cats').innerHTML = cats.map(c =>
+        `<button class="pill ${c === activeCat ? 'active' : ''}" onclick="setCat('${c}')">${esc(c)}</button>`
+      ).join('');
+    }
+
+    function setCat(c) { activeCat = c; renderCats(); render(); }
+
+    function render() {
+      const q = (document.getElementById('q').value || '').toLowerCase();
+      const apps = (catalog.apps || []).filter(a =>
+        (activeCat === 'Todas' || a.category === activeCat) &&
+        (!q || a.name.toLowerCase().includes(q) || a.category.toLowerCase().includes(q) || a.exe_name.toLowerCase().includes(q))
+      );
+      const published = (catalog.apps || []).filter(a => a.latest).length;
+      document.getElementById('summary').textContent = `${published}/${(catalog.apps || []).length} apps disponibles`;
+
+      document.getElementById('grid').innerHTML = apps.map(app => {
+        const rel = app.latest;
+        const iconHtml = app.icon_url
+          ? `<img src="${app.icon_url}" alt="${esc(app.name)}" />`
+          : `<span style="color:${app.accent_hex}">${esc(app.name.slice(0,2).toUpperCase())}</span>`;
+
+        const metaHtml = rel
+          ? `<span class="ver">v${esc(rel.version)} (#${rel.build_number})</span><span>${fmtBytes(rel.size_bytes)} · ${rel.package_kind === 'bundle_zip' ? 'ZIP completo' : 'EXE directo'}</span>`
+          : `<span>Sin publicar</span><span>${esc(app.exe_name)}</span>`;
+
+        let btns = '<span class="btn btn-sec" style="opacity:.5">Próximamente</span>';
+        if (rel && rel.download_url) {
+          if (rel.package_kind === 'bundle_zip') {
+            btns = `<a class="btn btn-primary" href="${rel.download_url}">Descargar ZIP (${fmtBytes(rel.size_bytes)})</a>`;
+            if (rel.exe_download_url) {
+              btns += `<a class="btn btn-sec" href="${rel.exe_download_url}">Solo .EXE</a>`;
+            }
+          } else {
+            btns = `<a class="btn btn-primary" href="${rel.download_url}">Descargar .EXE (${fmtBytes(rel.size_bytes)})</a>`;
+          }
+        }
+
+        const reqs = (app.requirements || []).length
+          ? `<ul class="reqs">${app.requirements.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`
+          : '';
+        const guideHtml = app.setup_guide
+          ? `<details class="guide"><summary>📖 Ver guía para instalar y hacerla andar</summary>${reqs}<pre>${esc(app.setup_guide)}</pre></details>`
+          : '';
+
+        return `
+          <article class="card" style="border-top: 3px solid ${app.accent_hex}">
+            <div class="card-top">
+              <div class="app-icon">${iconHtml}</div>
+              <div>
+                <div class="title">${esc(app.name)}</div>
+                <div class="cat">${esc(app.category)} · ${esc(app.exe_name)}</div>
+              </div>
+            </div>
+            <p class="desc">${esc(app.description)}</p>
+            <div class="meta">${metaHtml}</div>
+            <div class="actions">${btns}</div>
+            ${guideHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
+    loadCatalog();
+    setInterval(loadCatalog, 30000);
+  </script>
+</body>
+</html>
