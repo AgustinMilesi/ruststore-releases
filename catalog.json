@@ -1,0 +1,483 @@
+{
+  "store_name": "RustStore",
+  "revision": 12,
+  "updated_at": "2026-12-08T21:38:22.219944300Z",
+  "web_url": "https://agustinmilesi.github.io/ruststore-releases/",
+  "self_update": {
+    "version": "1.0.0",
+    "sha256": "a28a81b5b65155e44d00723e341badae0f4e661b0f08c9b72efd350db7adc16e",
+    "size_bytes": 8205312,
+    "download_url": "https://github.com/AgustinMilesi/ruststore-releases/releases/download/ruststore-client-v1.0.0/RustStore.exe",
+    "notes": "Última versión del launcher RustStore",
+    "published_at": "2026-12-08T21:38:22.219939700Z"
+  },
+  "apps": [
+    {
+      "id": "deckos",
+      "name": "DeckOS",
+      "tagline": "Macro Deck & telemetría en tiempo real 100% Rust",
+      "description": "Convierte cualquier celular Android en una consola táctil de macros y telemetría (CPU/GPU/RAM/Red) para Windows vía ADB o Wi-Fi. Incluye deckos-host.exe, cliente APK y agentes.",
+      "category": "Streaming",
+      "accent_hex": "#38BDF8",
+      "package_kind": "bundle_zip",
+      "exe_name": "deckos-host.exe",
+      "has_cargo_build": true,
+      "has_icon": true,
+      "icon_url": "https://raw.githubusercontent.com/AgustinMilesi/ruststore-releases/main/icons/deckos.ico",
+      "requirements": [
+        "Windows 10/11 (64-bit)",
+        "Celular Android (USB con Depuración USB o mismo Wi-Fi)",
+        "ADB (Platform Tools) si querés conexión por cable USB"
+      ],
+      "setup_guide": "1. Instalá DeckOS desde RustStore (o descomprimí el .ZIP completo en una carpeta sin borrar el APK ni los agentes).\n2. Abrí `deckos-host.exe` en tu PC. Si aparece el aviso de Firewall de Windows, permití el acceso en Red Privada (usa TCP :8765 y UDP :8766 para autodescubrimiento).\n3. Conectá tu celular Android por USB con 'Depuración USB' activada y tocá 'Configurar Celular' dentro de DeckOS para instalar `deckos-client.apk` y crear el túnel USB sin lag.\n4. Alternativa Wi-Fi: pasá `deckos-client.apk` al celular, instalalo manualmente y conectá ambos dispositivos al mismo Wi-Fi: se detectan solos.\n5. Opcional (solo celulares con root/Magisk): los archivos `deckos-agent-*` habilitan el cuidado de batería automático (límite 80%).",
+      "post_install_script": null,
+      "latest": {
+        "version": "0.1.0",
+        "build_number": 1,
+        "package_kind": "bundle_zip",
+        "artifact_name": "deckos-v0.1.0.zip",
+        "exe_name": "deckos-host.exe",
+        "sha256": "9da92e4e41eb0726708d899606c2293cea06b3cba1080349ad8923318035b5a6",
+        "exe_sha256": "985cb139b306eb20703f6129e41f00d647f63b8354f37a1021150ff57a0fba47",
+        "size_bytes": 5960310,
+        "exe_size_bytes": 3550208,
+        "notes": "Publicación inicial con guía LEEME.txt",
+        "published_at": "2026-12-08T21:37:09.723115500Z",
+        "included_files": [
+          "deckos-host.exe",
+          "LEEME.txt",
+          "deckos-client.apk",
+          "deckos-agent-arm64-v8a",
+          "deckos-agent-armeabi-v7a",
+          "deckos.ico"
+        ],
+        "download_url": "https://github.com/AgustinMilesi/ruststore-releases/releases/download/deckos-v0.1.0/deckos-v0.1.0.zip",
+        "exe_download_url": "https://github.com/AgustinMilesi/ruststore-releases/releases/download/deckos-v0.1.0/deckos-host.exe"
+      },
+      "history": []
+    },
+    {
+      "id": "rusttube-png",
+      "name": "RustTube PNG",
+      "tagline": "Avatar PNGTuber nativo con cámara virtual DirectShow",
+      "description": "Motor PNGTuber ultra-liviano en Rust con detección de voz en tiempo real y driver de cámara virtual propia (rusttube_vcam.dll) para OBS, Discord y TikTok.",
+      "category": "Streaming",
+      "accent_hex": "#A855F7",
+      "package_kind": "bundle_zip",
+      "exe_name": "rusttube-png.exe",
+      "has_cargo_build": true,
+      "has_icon": true,
+      "icon_url": "https://raw.githubusercontent.com/AgustinMilesi/ruststore-releases/main/icons/rusttube-png.png",
+      "requirements": [
+        "Windows 10/11 (64-bit)",
+        "Permisos de Administrador (1 sola vez) para registrar la cámara virtual",
+        "Micrófono configurado en Windows"
+      ],
+      "setup_guide": "1. Instalá RustTube PNG desde RustStore (o descomprimí TODO el .ZIP en una carpeta fija; NO muevas `rusttube_vcam.dll` después de registrarla).\n2. PASO OBLIGATORIO (1 sola vez): hacé clic en el botón 'Ejecutar script de configuración' de RustStore o ejecutá `instalar_camara_admin.bat` y aceptá el cartel de Administrador. Esto registra `rusttube_vcam.dll` en Windows.\n3. Reiniciá OBS Studio, Discord o TikTok LIVE Studio.\n4. Abrí `rusttube-png.exe`, cargá tus imágenes de avatar (boca cerrada / boca abierta / parpadeo), elegí tu micrófono y ajustá el umbral de voz.\n5. En OBS/Discord/TikTok agregá una cámara y elegí 'RustTube Virtual Camera'.\n6. Si algún día querés quitar la cámara virtual del sistema, ejecutá `desinstalar_camara.bat`.",
+      "post_install_script": "instalar_camara_admin.bat",
+      "latest": {
+        "version": "0.1.0",
+        "build_number": 1,
+        "package_kind": "bundle_zip",
+        "artifact_name": "rusttube-png-v0.1.0.zip",
+        "exe_name": "rusttube-png.exe",
+        "sha256": "6d59986b2a4d531faa30839638a96502338441ea41ae6265ac23e97610fadbbf",
+        "exe_sha256": "1e265212ef1066c8998fe7e799fbb01f70bb0a89d79e3cb8d2fa6e7946378b12",
+        "size_bytes": 3011560,
+        "exe_size_bytes": 5445120,
+        "notes": "Publicación inicial con guía LEEME.txt",
+        "published_at": "2026-12-08T21:37:09.927849200Z",
+        "included_files": [
+          "rusttube-png.exe",
+          "LEEME.txt",
+          "rusttube_vcam.dll",
+          "instalar_camara_admin.bat",
+          "desinstalar_camara.bat",
+          "rusttube.ico",
+          "rusttube_icon.png"
+        ],
+        "download_url": "https://github.com/AgustinMilesi/ruststore-releases/releases/download/rusttube-png-v0.1.0/rusttube-png-v0.1.0.zip",
+        "exe_download_url": "https://github.com/AgustinMilesi/ruststore-releases/releases/download/rusttube-png-v0.1.0/rusttube-png.exe"
+      },
+      "history": []
+    },
+    {
+      "id": "rustcam-studio",
+      "name": "RustCam Studio",
+      "tagline": "Webcam móvil inalámbrica + cámara virtual en Rust",
+      "description": "Transmite la cámara del celular a tu PC por red local con decodificación H.264/JPEG de baja latencia y cámara virtual DirectShow (rustcam_vcam.dll).",
+      "category": "Streaming",
+      "accent_hex": "#06B6D4",
+      "package_kind": "bundle_zip",
+      "exe_name": "rustcam-studio.exe",
+      "has_cargo_build": true,
+      "has_icon": true,
+      "icon_url": "https://raw.githubusercontent.com/AgustinMilesi/ruststore-releases/main/icons/rustcam-studio.png",
+      "requirements": [
+        "Windows 10/11 (64-bit)",
+        "Permisos de Administrador (1 sola vez) para registrar la cámara virtual",
+        "PC y celular conectados a la misma red Wi-Fi"
+      ],
+      "setup_guide": "1. Instalá RustCam Studio desde RustStore (o descomprimí el .ZIP completo en una carpeta fija).\n2. PASO OBLIGATORIO (1 sola vez): tocá 'Ejecutar script de configuración' o corré `instalar_camara_admin.bat` como Administrador para registrar `rustcam_vcam.dll`.\n3. Abrí `rustcam-studio.exe` y permití el acceso en el Firewall de Windows (Red Privada) cuando lo pida.\n4. Escaneá el código QR que muestra RustCam Studio desde el navegador de tu celular (aceptá el certificado local HTTPS si el navegador pregunta y otorgá permiso de cámara).\n5. Reiniciá OBS / Discord / TikTok LIVE Studio y elegí 'RustCam Studio Virtual Camera'.\n6. Para desinstalar el driver virtual en el futuro, ejecutá `desinstalar_camara.bat`.",
+      "post_install_script": "instalar_camara_admin.bat",
+      "latest": {
+        "version": "0.1.0",
+        "build_number": 1,
+        "package_kind": "bundle_zip",
+        "artifact_name": "rustcam-studio-v0.1.0.zip",
+        "exe_name": "rustcam-studio.exe",
+        "sha256": "0614cc9f7a00860dd04dca4f25322030b0d58c7230ee66e7e1c6805098cde2bc",
+        "exe_sha256": "28100f7a3aeb9d8f339b4a0011b5e78c6fe854dbe109634fc543b554e3766ca3",
+        "size_bytes": 4239140,
+        "exe_size_bytes": 7796736,
+        "notes": "Publicación inicial con guía LEEME.txt",
+        "published_at": "2026-12-08T21:37:10.213335200Z",
+        "included_files": [
+          "rustcam-studio.exe",
+          "LEEME.txt",
+          "rustcam_vcam.dll",
+          "instalar_camara_admin.bat",
+          "desinstalar_camara.bat",
+          "rustcam.ico",
+          "rustcam_icon.png"
+        ],
+        "download_url": "https://github.com/AgustinMilesi/ruststore-releases/releases/download/rustcam-studio-v0.1.0/rustcam-studio-v0.1.0.zip",
+        "exe_download_url": "https://github.com/AgustinMilesi/ruststore-releases/releases/download/rustcam-studio-v0.1.0/rustcam-studio.exe"
+      },
+      "history": []
+    },
+    {
+      "id": "tiktok-live-hub",
+      "name": "TikTok Live Hub",
+      "tagline": "Alertas, TTS Loquendo y overlays para TikTok Live",
+      "description": "Centro de control completo para directos en TikTok: alertas interactivas, sonidos, overlays web en vivo, bridge y motor TTS con loquendo-worker32.exe.",
+      "category": "Streaming",
+      "accent_hex": "#EC4899",
+      "package_kind": "bundle_zip",
+      "exe_name": "tiktok-live-hub.exe",
+      "has_cargo_build": true,
+      "has_icon": true,
+      "icon_url": "https://raw.githubusercontent.com/AgustinMilesi/ruststore-releases/main/icons/tiktok-live-hub.png",
+      "requirements": [
+        "Windows 10/11 (64-bit)",
+        "Node.js 18+ (solo si usás el bridge de eventos de TikTok Live)",
+        "Voces SAPI5 32-bit / Loquendo instaladas en Windows (opcional para TTS Loquendo)"
+      ],
+      "setup_guide": "1. Instalá TikTok Live Hub desde RustStore (o descomprimí el .ZIP manteniendo juntas las carpetas `public/`, `bridge/`, `assets/` y `loquendo-worker32.exe`).\n2. Para conectar tu chat de TikTok Live en vivo: instalá Node.js 18+, abrí una terminal en la subcarpeta `bridge/` y ejecutá `npm install` (1 sola vez).\n3. Abrí `tiktok-live-hub.exe`, escribí tu usuario de TikTok (sin @) y tocá Conectar.\n4. En OBS Studio / TikTok LIVE Studio agregá una 'Fuente de Navegador' apuntando a la URL de overlay que muestra la app.\n5. Para TTS con voces Loquendo: `loquendo-worker32.exe` usa las voces SAPI5 32-bit instaladas en Windows (por ejemplo Jorge/Diego). Si no tenés Loquendo, igual podés usar voces de Windows/online.",
+      "post_install_script": null,
+      "latest": {
+        "version": "1.0.0",
+        "build_number": 1,
+        "package_kind": "bundle_zip",
+        "artifact_name": "tiktok-live-hub-v1.0.0.zip",
+        "exe_name": "tiktok-live-hub.exe",
+        "sha256": "65695c737cb95c3e9e7e01dcacb03f3a4dc863b86cdcc8971c2a50c7eed3aacf",
+        "exe_sha256": "a24dcd2f00a7f5f24c395274fdf809e13120a18222bf788d89d55065997528a6",
+        "size_bytes": 8317354,
+        "exe_size_bytes": 11292160,
+        "notes": "Publicación inicial con guía LEEME.txt",
+        "published_at": "2026-12-08T21:37:10.644738300Z",
+        "included_files": [
+          "tiktok-live-hub.exe",
+          "LEEME.txt",
+          "loquendo-worker32.exe",
+          "assets/app-icon.ico",
+          "assets/app-icon.png",
+          "public/overlay/index.html",
+          "public/overlay/overlay.css",
+          "public/overlay/overlay.js",
+          "public/overlay/precios-sonidos-horizontal.png",
+          "public/overlay/precios-sonidos-vertical.png",
+          "public/overlay/top5.html",
+          "public/sounds/follow.mp3",
+          "public/sounds/gift_1.mp3",
+          "public/sounds/gift_20.mp3",
+          "public/sounds/gift_500.mp3",
+          "public/sounds/gift_big.mp3",
+          "public/sounds/gift_galaxy.mp3",
+          "public/sounds/gift_medium.mp3",
+          "public/sounds/gift_mega.mp3",
+          "public/sounds/gift_small.mp3",
+          "public/sounds/gift_vip.mp3",
+          "bridge/tiktok-bridge.js",
+          "bridge/package.json"
+        ],
+        "download_url": "https://github.com/AgustinMilesi/ruststore-releases/releases/download/tiktok-live-hub-v1.0.0/tiktok-live-hub-v1.0.0.zip",
+        "exe_download_url": "https://github.com/AgustinMilesi/ruststore-releases/releases/download/tiktok-live-hub-v1.0.0/tiktok-live-hub.exe"
+      },
+      "history": []
+    },
+    {
+      "id": "iniciar-directo",
+      "name": "Iniciar Directo",
+      "tagline": "Lanzador rápido de todo tu setup de stream",
+      "description": "Abre o cierra en un clic todas las aplicaciones de tu flujo de transmisión en vivo con indicadores de estado en tiempo real.",
+      "category": "Utilidades",
+      "accent_hex": "#E8136E",
+      "package_kind": "standalone_exe",
+      "exe_name": "iniciar-directo.exe",
+      "has_cargo_build": true,
+      "has_icon": true,
+      "icon_url": "https://raw.githubusercontent.com/AgustinMilesi/ruststore-releases/main/icons/iniciar-directo.png",
+      "requirements": [
+        "Windows 10/11 (64-bit)",
+        "Sin dependencias externas (.EXE portable)"
+      ],
+      "setup_guide": "1. Descargá o instalá `iniciar-directo.exe` desde RustStore.\n2. Si Windows SmartScreen muestra advertencia la primera vez: clic en 'Más información' -> 'Ejecutar de todas formas'.\n3. Abrí la app para lanzar o cerrar en un clic tus herramientas de directo (TikTok Live Hub, YouTube Music RS, TikTok LIVE Studio y RustTube PNG).\n4. Nota: este lanzador usa las rutas estándar del pack de streaming (`E:\\Things\\...` y TikTok LIVE Studio en Archivos de Programa).",
+      "post_install_script": null,
+      "latest": {
+        "version": "1.0.0",
+        "build_number": 1,
+        "package_kind": "standalone_exe",
+        "artifact_name": "iniciar-directo.exe",
+        "exe_name": "iniciar-directo.exe",
+        "sha256": "c250886ef8b2b4e0dd85e3f14156c96f1ec2ba06c0af893dc49f14dafa578966",
+        "exe_sha256": "c250886ef8b2b4e0dd85e3f14156c96f1ec2ba06c0af893dc49f14dafa578966",
+        "size_bytes": 4297728,
+        "exe_size_bytes": 4297728,
+        "notes": "Publicación inicial con guía LEEME.txt",
+        "published_at": "2026-12-08T21:37:10.735535800Z",
+        "included_files": [
+          "iniciar-directo.exe"
+        ],
+        "download_url": "https://github.com/AgustinMilesi/ruststore-releases/releases/download/iniciar-directo-v1.0.0/iniciar-directo.exe",
+        "exe_download_url": "https://github.com/AgustinMilesi/ruststore-releases/releases/download/iniciar-directo-v1.0.0/iniciar-directo.exe"
+      },
+      "history": []
+    },
+    {
+      "id": "actualizar-agy",
+      "name": "Actualizar AGY",
+      "tagline": "Actualizador nativo con interfaz para Antigravity",
+      "description": "Herramienta ligera en Rust para comprobar, descargar y aplicar actualizaciones de Antigravity con progreso visual.",
+      "category": "Utilidades",
+      "accent_hex": "#22D3EE",
+      "package_kind": "standalone_exe",
+      "exe_name": "actualizar-agy.exe",
+      "has_cargo_build": true,
+      "has_icon": true,
+      "icon_url": "https://raw.githubusercontent.com/AgustinMilesi/ruststore-releases/main/icons/actualizar-agy.png",
+      "requirements": [
+        "Windows 10/11 (64-bit)",
+        "Conexión a internet"
+      ],
+      "setup_guide": "1. Instalá o descargá `actualizar-agy.exe` (es 100% portable, no requiere instalación extra).\n2. Ejecutalo: comprueba automáticamente si hay una nueva versión disponible de Antigravity.\n3. Si hay actualización, seguí el botón de descarga/instalación directamente desde la ventana (cerrá Antigravity antes de aplicar el reemplazo).",
+      "post_install_script": null,
+      "latest": {
+        "version": "1.0.0",
+        "build_number": 1,
+        "package_kind": "standalone_exe",
+        "artifact_name": "actualizar-agy.exe",
+        "exe_name": "actualizar-agy.exe",
+        "sha256": "957f2bb0edb8c8cd44009093480a2dd78084a9287208b0438464b4440a4ab10c",
+        "exe_sha256": "957f2bb0edb8c8cd44009093480a2dd78084a9287208b0438464b4440a4ab10c",
+        "size_bytes": 4397056,
+        "exe_size_bytes": 4397056,
+        "notes": "Publicación inicial con guía LEEME.txt",
+        "published_at": "2026-12-08T21:37:10.830058100Z",
+        "included_files": [
+          "actualizar-agy.exe"
+        ],
+        "download_url": "https://github.com/AgustinMilesi/ruststore-releases/releases/download/actualizar-agy-v1.0.0/actualizar-agy.exe",
+        "exe_download_url": "https://github.com/AgustinMilesi/ruststore-releases/releases/download/actualizar-agy-v1.0.0/actualizar-agy.exe"
+      },
+      "history": []
+    },
+    {
+      "id": "apagar-pc",
+      "name": "Apagar PC",
+      "tagline": "Temporizador de apagado y control de monitores",
+      "description": "Programa el apagado, suspensión o apagado instantáneo de monitores de Windows desde una interfaz oscura y veloz en Rust.",
+      "category": "Utilidades",
+      "accent_hex": "#FF3B5C",
+      "package_kind": "standalone_exe",
+      "exe_name": "apagar-pc.exe",
+      "has_cargo_build": true,
+      "has_icon": true,
+      "icon_url": "https://raw.githubusercontent.com/AgustinMilesi/ruststore-releases/main/icons/apagar-pc.png",
+      "requirements": [
+        "Windows 10/11 (64-bit)",
+        "Sin dependencias externas (.EXE portable)"
+      ],
+      "setup_guide": "1. Instalá o descargá `apagar-pc.exe` — es un único ejecutable portable listo para usar.\n2. Elegí los minutos/horas del temporizador y tocá Iniciar para programar el apagado automático (podés cancelarlo en cualquier momento).\n3. También incluye botón directo para apagar las pantallas sin suspender la PC (ideal para dejar descargando juegos de noche).",
+      "post_install_script": null,
+      "latest": {
+        "version": "1.0.0",
+        "build_number": 1,
+        "package_kind": "standalone_exe",
+        "artifact_name": "apagar-pc.exe",
+        "exe_name": "apagar-pc.exe",
+        "sha256": "8279317ab9571de36e8e99224d801961fefc1b8c39f4c5a97144f9a42ddbc38d",
+        "exe_sha256": "8279317ab9571de36e8e99224d801961fefc1b8c39f4c5a97144f9a42ddbc38d",
+        "size_bytes": 4313088,
+        "exe_size_bytes": 4313088,
+        "notes": "Publicación inicial con guía LEEME.txt",
+        "published_at": "2026-12-08T21:37:10.921867200Z",
+        "included_files": [
+          "apagar-pc.exe"
+        ],
+        "download_url": "https://github.com/AgustinMilesi/ruststore-releases/releases/download/apagar-pc-v1.0.0/apagar-pc.exe",
+        "exe_download_url": "https://github.com/AgustinMilesi/ruststore-releases/releases/download/apagar-pc-v1.0.0/apagar-pc.exe"
+      },
+      "history": []
+    },
+    {
+      "id": "bot-fort",
+      "name": "Bot Fort",
+      "tagline": "Automatización de inputs y utilidades AFK en Rust",
+      "description": "Utilidad nativa con SendInput Win32 para automatizar acciones y mantener actividad en Fortnite sin sobrecargar el sistema.",
+      "category": "Gaming",
+      "accent_hex": "#00E5FF",
+      "package_kind": "standalone_exe",
+      "exe_name": "bot-fort.exe",
+      "has_cargo_build": true,
+      "has_icon": true,
+      "icon_url": "https://raw.githubusercontent.com/AgustinMilesi/ruststore-releases/main/icons/bot-fort.png",
+      "requirements": [
+        "Windows 10/11 (64-bit)",
+        "Ejecutar como Administrador si el juego corre con permisos elevados"
+      ],
+      "setup_guide": "1. Instalá o descargá `bot-fort.exe` (ejecutable único portable).\n2. Si el juego está abierto con permisos de Administrador, abrí `bot-fort.exe` haciendo clic derecho -> 'Ejecutar como administrador' para que Windows permita el envío de teclas (`SendInput`).\n3. Configurá los intervalos/acciones en la ventana y usá la tecla de pausa/detener cuando quieras retomar el control manual.",
+      "post_install_script": null,
+      "latest": {
+        "version": "1.0.0",
+        "build_number": 1,
+        "package_kind": "standalone_exe",
+        "artifact_name": "bot-fort.exe",
+        "exe_name": "bot-fort.exe",
+        "sha256": "ed71aa3650c288692fa2e58de97191f2311361ca4642ca8e5933f457f3a51236",
+        "exe_sha256": "ed71aa3650c288692fa2e58de97191f2311361ca4642ca8e5933f457f3a51236",
+        "size_bytes": 4375552,
+        "exe_size_bytes": 4375552,
+        "notes": "Publicación inicial con guía LEEME.txt",
+        "published_at": "2026-12-08T21:37:11.015016200Z",
+        "included_files": [
+          "bot-fort.exe"
+        ],
+        "download_url": "https://github.com/AgustinMilesi/ruststore-releases/releases/download/bot-fort-v1.0.0/bot-fort.exe",
+        "exe_download_url": "https://github.com/AgustinMilesi/ruststore-releases/releases/download/bot-fort-v1.0.0/bot-fort.exe"
+      },
+      "history": []
+    },
+    {
+      "id": "ytm-rs",
+      "name": "YouTube Music RS",
+      "tagline": "Cliente nativo de YouTube Music con tema Clarity",
+      "description": "Reproductor nativo de YouTube Music compilado en Rust con Discord Rich Presence, controles multimedia y el tema Clarity personalizado.",
+      "category": "Música",
+      "accent_hex": "#F43F5E",
+      "package_kind": "bundle_zip",
+      "exe_name": "ytm-rs.exe",
+      "has_cargo_build": true,
+      "has_icon": false,
+      "icon_url": null,
+      "requirements": [
+        "Windows 10/11 (64-bit)",
+        "Microsoft Edge WebView2 Runtime (ya incluido en Windows 11 y casi todos los Windows 10)"
+      ],
+      "setup_guide": "1. Instalá YouTube Music RS desde RustStore (o descomprimí TODO el .ZIP en una carpeta: es importante mantener `WebView2Loader.dll`, `libgcc_s_seh-1.dll`, `libstdc++-6.dll` y `libwinpthread-1.dll` junto a `ytm-rs.exe`).\n2. Abrí `ytm-rs.exe` e iniciá sesión con tu cuenta de Google/YouTube Music la primera vez.\n3. Gracias a `portable.txt`, tu sesión y ajustes se guardan en una subcarpeta `data/` al lado del ejecutable.\n4. Si al abrir pide WebView2 (raro en Windows 10 viejo), descargá 'Microsoft Edge WebView2 Runtime Evergreen' gratis desde Microsoft.",
+      "post_install_script": null,
+      "latest": {
+        "version": "0.4.1",
+        "build_number": 1,
+        "package_kind": "bundle_zip",
+        "artifact_name": "ytm-rs-v0.4.1.zip",
+        "exe_name": "ytm-rs.exe",
+        "sha256": "09ccd4d2f96d3e9f9735e8b3bd89c597472e327582cbb9fe9a0a40dfd9927f98",
+        "exe_sha256": "5ab60ff2c652f3afced2da932ac3ce74d78e58d50996d94aebed2a9d8daf9699",
+        "size_bytes": 19348613,
+        "exe_size_bytes": 38893056,
+        "notes": "Publicación inicial con guía LEEME.txt",
+        "published_at": "2026-12-08T21:37:11.689056600Z",
+        "included_files": [
+          "ytm-rs.exe",
+          "LEEME.txt",
+          "libgcc_s_seh-1.dll",
+          "libstdc++-6.dll",
+          "libwinpthread-1.dll",
+          "WebView2Loader.dll",
+          "portable.txt"
+        ],
+        "download_url": "https://github.com/AgustinMilesi/ruststore-releases/releases/download/ytm-rs-v0.4.1/ytm-rs-v0.4.1.zip",
+        "exe_download_url": "https://github.com/AgustinMilesi/ruststore-releases/releases/download/ytm-rs-v0.4.1/ytm-rs.exe"
+      },
+      "history": []
+    },
+    {
+      "id": "whatrust",
+      "name": "whatRust",
+      "tagline": "Cliente de WhatsApp ultra-ligero en Rust",
+      "description": "Cliente de escritorio minimalista y rápido para WhatsApp escrito en Rust. Sincronizable o actualizable importando nuevos .exe en vivo.",
+      "category": "Comunicación",
+      "accent_hex": "#22C55E",
+      "package_kind": "standalone_exe",
+      "exe_name": "whatrust.exe",
+      "has_cargo_build": false,
+      "has_icon": false,
+      "icon_url": null,
+      "requirements": [
+        "Windows 10/11 (64-bit)",
+        "Microsoft Edge WebView2 Runtime (incluido en Windows 10/11)"
+      ],
+      "setup_guide": "1. Instalá o descargá `whatrust.exe` desde RustStore (ejecutable único portable).\n2. Abrilo y escaneá el código QR desde WhatsApp en tu celular (Dispositivos vinculados -> Vincular un dispositivo).\n3. Tu sesión queda guardada automáticamente para próximos inicios.",
+      "post_install_script": null,
+      "latest": {
+        "version": "0.7.1",
+        "build_number": 1,
+        "package_kind": "standalone_exe",
+        "artifact_name": "whatrust.exe",
+        "exe_name": "whatrust.exe",
+        "sha256": "859688e9095cd9f1858665cccd4af979eb94a9dc55ffcdf916cfbd5a0661d874",
+        "exe_sha256": "859688e9095cd9f1858665cccd4af979eb94a9dc55ffcdf916cfbd5a0661d874",
+        "size_bytes": 7054848,
+        "exe_size_bytes": 7054848,
+        "notes": "Publicación inicial con guía LEEME.txt",
+        "published_at": "2026-12-08T21:37:11.730674900Z",
+        "included_files": [
+          "whatrust.exe"
+        ],
+        "download_url": "https://github.com/AgustinMilesi/ruststore-releases/releases/download/whatrust-v0.7.1/whatrust.exe",
+        "exe_download_url": "https://github.com/AgustinMilesi/ruststore-releases/releases/download/whatrust-v0.7.1/whatrust.exe"
+      },
+      "history": []
+    },
+    {
+      "id": "spotifast",
+      "name": "Spotifast",
+      "tagline": "Cliente ligero y veloz para Spotify en Rust",
+      "description": "Reproductor nativo alternativo para Spotify con bajo consumo de RAM. Listo para descarga directa y actualización en vivo.",
+      "category": "Música",
+      "accent_hex": "#1DB954",
+      "package_kind": "standalone_exe",
+      "exe_name": "spotifast.exe",
+      "has_cargo_build": false,
+      "has_icon": false,
+      "icon_url": null,
+      "requirements": [
+        "Windows 10/11 (64-bit)",
+        "Cuenta de Spotify"
+      ],
+      "setup_guide": "1. Instalá o descargá `spotifast.exe` desde RustStore (ejecutable único portable).\n2. Abrilo e iniciá sesión con tu cuenta de Spotify.\n3. Si Windows SmartScreen pregunta la primera vez, clic en 'Más información' -> 'Ejecutar de todas formas'.",
+      "post_install_script": null,
+      "latest": {
+        "version": "0.17.3",
+        "build_number": 1,
+        "package_kind": "standalone_exe",
+        "artifact_name": "spotifast.exe",
+        "exe_name": "spotifast.exe",
+        "sha256": "218e6907be488b8fd25db87cb7ee73544ad0bd9c0a0215140a72cabe8e8f3284",
+        "exe_sha256": "218e6907be488b8fd25db87cb7ee73544ad0bd9c0a0215140a72cabe8e8f3284",
+        "size_bytes": 36773488,
+        "exe_size_bytes": 36773488,
+        "notes": "Publicación inicial con guía LEEME.txt",
+        "published_at": "2026-12-08T21:37:12.264459700Z",
+        "included_files": [
+          "spotifast.exe"
+        ],
+        "download_url": "https://github.com/AgustinMilesi/ruststore-releases/releases/download/spotifast-v0.17.3/spotifast.exe",
+        "exe_download_url": "https://github.com/AgustinMilesi/ruststore-releases/releases/download/spotifast-v0.17.3/spotifast.exe"
+      },
+      "history": []
+    }
+  ]
+}
