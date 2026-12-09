@@ -1,15 +1,15 @@
 {
   "store_name": "RustStore",
-  "revision": 12,
-  "updated_at": "2026-12-08T21:38:22.219944300Z",
+  "revision": 13,
+  "updated_at": "2026-12-09T00:11:12.704710500Z",
   "web_url": "https://agustinmilesi.github.io/ruststore-releases/",
   "self_update": {
-    "version": "1.0.0",
-    "sha256": "a28a81b5b65155e44d00723e341badae0f4e661b0f08c9b72efd350db7adc16e",
-    "size_bytes": 8205312,
-    "download_url": "https://github.com/AgustinMilesi/ruststore-releases/releases/download/ruststore-client-v1.0.0/RustStore.exe",
+    "version": "1.0.1",
+    "sha256": "7a819f5e7094929df402d59a8039cc4fa0f4dd5907c586269ceb5bcc7115767e",
+    "size_bytes": 8207360,
+    "download_url": "https://github.com/AgustinMilesi/ruststore-releases/releases/download/ruststore-client-v1.0.1/RustStore.exe",
     "notes": "Última versión del launcher RustStore",
-    "published_at": "2026-12-08T21:38:22.219939700Z"
+    "published_at": "2026-12-09T00:11:12.704701600Z"
   },
   "apps": [
     {
