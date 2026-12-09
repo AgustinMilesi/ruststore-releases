@@ -4,7 +4,7 @@ Colección de aplicaciones nativas de escritorio hechas en **Rust** (streaming, 
 
 ## Cómo empezar (Recomendado)
 
-1. **Descargá el Launcher [`RustStore.exe` v1.0.0](https://github.com/AgustinMilesi/ruststore-releases/releases/download/ruststore-client-v1.0.0/RustStore.exe)** (7.83 MB).
+1. **Descargá el Launcher [`RustStore.exe` v1.0.1](https://github.com/AgustinMilesi/ruststore-releases/releases/download/ruststore-client-v1.0.1/RustStore.exe)** (7.83 MB).
 2. Abrí `RustStore.exe` (no requiere instalador). Si aparece **Windows SmartScreen** ("Windows protegió su PC"), hacé clic en **"Más información" → "Ejecutar de todas formas"** (pasa con todos los `.exe` independientes sin certificado comercial pago).
 3. Elegí las apps que quieras en la pestaña **Tienda** y tocá **Instalar en Launcher**.
 4. **Actualizaciones en vivo**: cada vez que se publique una mejora o arreglo en cualquier app (o en el propio `RustStore.exe`), te aparece el botón **Actualizar** automáticamente dentro de la tienda — no hace falta volver a pedir links ni bajar nada a mano.
